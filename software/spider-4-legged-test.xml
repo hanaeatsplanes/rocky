@@ -1,0 +1,43 @@
+<mujoco model="simple_2leg_robot">
+
+    <compiler angle="degree"/>
+    <option timestep="0.01" gravity="0 0 -9.81"/>
+
+    <worldbody>
+
+        <body name="torso" pos="0 0 0.5">
+            <geom type="box" size="0.1 0.05 0.05" rgba="0.3 0.3 0.8 1"/>
+
+            <!-- LEFT LEG -->
+            <body name="left_leg" pos="0 0.05 0">
+                <joint name="left_hip" type="hinge" axis="0 1 0" range="-45 45"/>
+                <geom type="capsule" fromto="0 0 0 0 0 -0.3" size="0.02"/>
+
+                <body name="left_lower">
+                    <joint name="left_knee" type="hinge" axis="0 1 0" range="-90 0"/>
+                    <geom type="capsule" fromto="0 0 0 0 0 -0.3" size="0.02"/>
+                </body>
+            </body>
+
+            <!-- RIGHT LEG -->
+            <body name="right_leg" pos="0 -0.05 0">
+                <joint name="right_hip" type="hinge" axis="0 1 0" range="-45 45"/>
+                <geom type="capsule" fromto="0 0 0 0 0 -0.3" size="0.02"/>
+
+                <body name="right_lower">
+                    <joint name="right_knee" type="hinge" axis="0 1 0" range="-90 0"/>
+                    <geom type="capsule" fromto="0 0 0 0 0 -0.3" size="0.02"/>
+                </body>
+            </body>
+
+        </body>
+    </worldbody>
+
+    <actuator>
+        <motor joint="left_hip"  ctrlrange="-1 1" gear="80"/>
+        <motor joint="left_knee" ctrlrange="-1 1" gear="80"/>
+        <motor joint="right_hip" ctrlrange="-1 1" gear="80"/>
+        <motor joint="right_knee" ctrlrange="-1 1" gear="80"/>
+    </actuator>
+
+</mujoco>
